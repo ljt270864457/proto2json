@@ -1,0 +1,87 @@
+// Test proto file covering all wire types and common data types.
+// Used for testing the protobuf2json decoder.
+
+syntax = "proto3";
+
+package test;
+
+// Enum for testing wire type 0 (varint)
+enum TestEnum {
+    UNKNOWN = 0;
+    FIRST = 1;
+    SECOND = 2;
+    THIRD = 3;
+}
+
+// Nested message for testing wire type 2 (length-delimited) nested messages
+message NestedMessage {
+    int32 nested_int = 1;
+    string nested_string = 2;
+}
+
+// Main test message covering all wire types
+message TestAllTypes {
+    // Wire type 0: Varint
+    int32 field_int32 = 1;
+    int64 field_int64 = 2;
+    uint32 field_uint32 = 3;
+    uint64 field_uint64 = 4;
+    sint32 field_sint32 = 5;
+    sint64 field_sint64 = 6;
+    bool field_bool = 7;
+    TestEnum field_enum = 8;
+    
+    // Wire type 1: 64-bit fixed
+    fixed64 field_fixed64 = 9;
+    sfixed64 field_sfixed64 = 10;
+    double field_double = 11;
+    
+    // Wire type 2: Length-delimited
+    string field_string = 12;
+    bytes field_bytes = 13;
+    NestedMessage field_nested = 14;
+    
+    // Wire type 5: 32-bit fixed
+    fixed32 field_fixed32 = 15;
+    sfixed32 field_sfixed32 = 16;
+    float field_float = 17;
+    
+    // Repeated fields (wire type 2 for packed)
+    repeated int32 repeated_int32 = 18;
+    repeated string repeated_string = 19;
+    repeated NestedMessage repeated_nested = 20;
+    repeated fixed32 repeated_fixed32 = 21;
+    repeated double repeated_double = 22;
+    
+    // Edge cases
+    int32 negative_int32 = 23;
+    int64 negative_int64 = 24;
+    sint32 negative_sint32 = 25;
+    sint64 negative_sint64 = 26;
+    
+    // Large values
+    uint64 large_uint64 = 27;
+    fixed64 large_fixed64 = 28;
+    
+    // Empty string and bytes
+    string empty_string = 29;
+    bytes empty_bytes = 30;
+    
+    // Unicode string
+    string unicode_string = 31;
+}
+
+// Message for testing deeply nested structures
+message DeepNested {
+    message Level1 {
+        message Level2 {
+            message Level3 {
+                int32 deep_value = 1;
+                string deep_string = 2;
+            }
+            Level3 level3 = 1;
+        }
+        Level2 level2 = 1;
+    }
+    Level1 level1 = 1;
+}
