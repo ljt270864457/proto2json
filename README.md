@@ -223,7 +223,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Acknowledgments
 
-Inspired by [protobuf_inspector](https://github.com/mildsunrise/protobuf_inspector) project.
+Inspired by [protobuf-inspector](https://github.com/mildsunrise/protobuf-inspector) project.
 
 ## Changelog
 
